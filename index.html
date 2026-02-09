@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Autism Support Hub</title>
+    <link rel="stylesheet" href="newstyles.css" />
+    <style>
+      .view {
+        display: none;
+      }
+
+      .view.active {
+        display: block;
+      }
+
+      .home-container {
+        text-align: center;
+        width: 100%;
+      }
+
+      .welcome-title {
+        font-size: 28px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        color: #111;
+      }
+
+      .welcome-subtitle {
+        font-size: 16px;
+        color: #555;
+        margin-bottom: 24px;
+        line-height: 1.6;
+      }
+
+      .features {
+        display: grid;
+        gap: 12px;
+        margin-bottom: 28px;
+      }
+
+      .feature-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 15px;
+        text-align: left;
+        padding: 10px;
+        background: rgba(255, 255, 255, 0.5);
+        border-radius: 8px;
+      }
+
+      .feature-icon {
+        font-size: 20px;
+      }
+
+      .cta-buttons {
+        display: grid;
+        gap: 12px;
+      }
+
+      .btn-primary-home {
+        padding: 14px 20px;
+        border-radius: 12px;
+        border: 1px solid #2f2f2f;
+        background: #6fb0b7;
+        font-weight: 600;
+        font-size: 15px;
+        cursor: pointer;
+        color: white;
+        transition: all 0.3s ease;
+      }
+
+      .btn-primary-home:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 16px rgba(111, 176, 183, 0.3);
+      }
+
+      .btn-secondary-home {
+        padding: 14px 20px;
+        border-radius: 12px;
+        border: 2px solid #6fb0b7;
+        background: transparent;
+        font-weight: 600;
+        font-size: 15px;
+        cursor: pointer;
+        color: #111;
+        transition: all 0.3s ease;
+      }
+
+      .btn-secondary-home:hover {
+        background: #f0fafb;
+        transform: translateY(-2px);
+      }
+
+      .logo-area {
+        font-size: 48px;
+        margin-bottom: 16px;
+      }
+
+      .language-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+        width: 100%;
+      }
+
+      .language-btn {
+        padding: 10px 12px;
+        border-radius: 12px;
+        border: 1px solid #2f2f2f;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .language-btn.english {
+        background: #6fb0b7;
+        color: white;
+      }
+
+      .language-btn.english:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 16px rgba(111, 176, 183, 0.3);
+      }
+
+      .language-btn.urdu {
+        background: #f6bdb9;
+        color: #111;
+      }
+
+      .language-btn.urdu:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 16px rgba(246, 189, 185, 0.3);
+      }
+
+      .language-flag {
+        font-size: 32px;
+      }
+
+      .questionnaire-container {
+        width: 100%;
+      }
+
+      .question-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 16px;
+      }
+
+      .question-number {
+        font-size: 14px;
+        color: #666;
+        font-weight: 600;
+      }
+
+      .progress-bar {
+        height: 6px;
+        background: #e0e0e0;
+        border-radius: 3px;
+        overflow: hidden;
+        margin-bottom: 16px;
+      }
+
+      .progress-fill {
+        height: 100%;
+        background: #6fb0b7;
+        transition: width 0.3s ease;
+      }
+
+      .question-text {
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 20px;
+        text-align: left;
+      }
+
+      .options-container {
+        display: grid;
+        gap: 10px;
+        margin-bottom: 20px;
+      }
+
+      .option-btn {
+        padding: 14px 16px;
+        border-radius: 10px;
+        border: 2px solid #e0e0e0;
+        background: white;
+        font-size: 15px;
+        text-align: left;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .option-btn:hover {
+        border-color: #6fb0b7;
+        background: #f0fafb;
+      }
+
+      .option-btn.selected {
+        background: #6fb0b7;
+        color: white;
+        border-color: #6fb0b7;
+      }
+
+      .navigation {
+        display: flex;
+        gap: 12px;
+        justify-content: space-between;
+        margin-top: 24px;
+      }
+
+      .btn-nav {
+        flex: 1;
+        height: 40px;
+        border-radius: 10px;
+        border: 1px solid #2f2f2f;
+        background: #6fb0b7;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        color: white;
+      }
+
+      .btn-nav:hover:not(:disabled) {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(111, 176, 183, 0.3);
+      }
+
+      .btn-nav:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+
+      .completion-screen {
+        text-align: center;
+      }
+
+      .completion-icon {
+        font-size: 60px;
+        margin-bottom: 16px;
+      }
+
+      .completion-title {
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 12px;
+      }
+
+      .completion-message {
+        font-size: 16px;
+        color: #666;
+        margin-bottom: 24px;
+      }
+
+      .btn-home {
+        width: 100%;
+        height: 42px;
+        border-radius: 12px;
+        border: 1px solid #2f2f2f;
+        background: #6fb0b7;
+        font-weight: 600;
+        font-size: 15px;
+        cursor: pointer;
+        color: white;
+        transition: all 0.3s ease;
+      }
+
+      .btn-home:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(111, 176, 183, 0.3);
+      }
+
+      .back-link {
+        margin-top: 14px;
+        display: inline-flex;
+        justify-content: center;
+        width: 100%;
+      }
+
+      @media (max-width: 600px) {
+        .welcome-title {
+          font-size: 24px;
+        }
+
+        .welcome-subtitle {
+          font-size: 14px;
+        }
+
+        .feature-item {
+          font-size: 14px;
+        }
+      }
+
+      @media (max-width: 500px) {
+        .language-container {
+          grid-template-columns: 1fr;
+        }
+
+        .question-text {
+          font-size: 16px;
+        }
+
+        .option-btn {
+          font-size: 14px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <img class="line-art left" src="leftbrain.png" alt="" aria-hidden="true" />
+      <img class="line-art right" src="rightbrain.png" alt="" aria-hidden="true" />
+
+      <section class="card">
+        <div class="view active" id="view-home">
+          <div class="home-container">
+            <div class="logo-area">🧠</div>
+            <h1 class="welcome-title">Welcome to AID</h1>
+            <p class="welcome-subtitle">
+              Your prescreening tool for early autism detection
+            </p>
+            <div class="features">
+              <div class="feature-item">
+                <span class="feature-icon">✓</span>
+                <span>Autism screening questionnaire</span>
+              </div>
+              <div class="feature-item">
+                <span class="feature-icon">✓</span>
+                <span>Multi-language support</span>
+              </div>
+            </div>
+            <div class="cta-buttons">
+              <button class="btn-primary-home" onclick="showView('language')">
+                Get Started
+              </button>
+              <button class="btn-secondary-home" onclick="showView('login')">
+                Already a Member? Sign In
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="view" id="view-language">
+          <h1>Choose Language</h1>
+          <p style="margin: 0 0 24px; font-size: 14px; color: #555;">
+            Select your preferred language to continue
+          </p>
+          <div class="language-container">
+            <button class="language-btn english" onclick="selectLanguage('en')">
+              <span class="language-flag">🇬🇧</span>
+              <span>English</span>
+            </button>
+            <button class="language-btn urdu" onclick="selectLanguage('ur')">
+              <span class="language-flag">🇵🇰</span>
+              <span>اردو</span>
+            </button>
+          </div>
+          <div class="back-link">
+            <button class="btn-secondary-home" onclick="showView('home')">
+              Back
+            </button>
+          </div>
+        </div>
+
+        <div class="view" id="view-login">
+          <h1>Login</h1>
+          <p style="margin: 6px 0 18px; font-size: 14px; color: #555;">
+            Use Google to log in or create your account.
+          </p>
+          <div class="cta-buttons" style="margin-top: 6px;">
+            <button class="btn-primary-home" id="googleLoginBtn" type="button">
+              Log In with Google
+            </button>
+            <button class="btn-secondary-home" id="googleSignupBtn" type="button">
+              Sign Up with Google
+            </button>
+          </div>
+
+          <div class="back-link">
+            <button class="btn-secondary-home" onclick="showView('home')">
+              Back
+            </button>
+          </div>
+        </div>
+
+        <div class="view" id="view-questionnaire">
+          <div class="questionnaire-container">
+            <div class="question-header">
+              <span class="question-number" id="questionNumber">Question 1 of 10</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="question-text" id="questionText">
+              Sample question text here
+            </div>
+            <div class="options-container" id="optionsContainer"></div>
+            <div class="navigation">
+              <button class="btn-nav" id="prevBtn" onclick="previousQuestion()" disabled>
+                ← Previous
+              </button>
+              <button class="btn-nav" id="nextBtn" onclick="nextQuestion()">
+                Next →
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="view" id="view-completion">
+          <div class="completion-screen">
+            <div class="completion-icon">✓</div>
+            <div class="completion-title">Questionnaire Completed!</div>
+            <div class="completion-message">
+              Thank you for completing the questionnaire. Your responses have been recorded.
+            </div>
+            <button class="btn-home" onclick="showView('home')">Return to Home</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const views = ["home", "language", "login", "questionnaire", "completion"];
+
+      function showView(name, updateHash = true) {
+        views.forEach((view) => {
+          const el = document.getElementById(`view-${view}`);
+          if (el) {
+            el.classList.toggle("active", view === name);
+          }
+        });
+
+        if (name === "questionnaire") {
+          renderQuestion();
+        }
+
+        if (updateHash) {
+          const nextHash = `#${name}`;
+          if (window.location.hash !== nextHash) {
+            history.replaceState(null, "", nextHash);
+          }
+        }
+      }
+
+      function selectLanguage(language) {
+        localStorage.setItem("selectedLanguage", language);
+        showView("login");
+      }
+
+      const questions = (window.questions = [
+        {
+          question: "Does your child make and maintain eye contact with you?",
+          options: ["Always", "Usually", "Sometimes", "Rarely", "Never"]
+        },
+        {
+          question: "Does your child respond to their name when called?",
+          options: ["Always", "Usually", "Sometimes", "Rarely", "Never"]
+        },
+        {
+          question: "Does your child engage in back-and-forth interaction (taking turns)?",
+          options: ["Always", "Usually", "Sometimes", "Rarely", "Never"]
+        },
+        {
+          question: "Does your child point to objects to share interest with others?",
+          options: ["Always", "Usually", "Sometimes", "Rarely", "Never"]
+        },
+        {
+          question: "Does your child use gestures like waving or nodding?",
+          options: ["Always", "Usually", "Sometimes", "Rarely", "Never"]
+        },
+        {
+          question: "Does your child babble or use speech sounds?",
+          options: ["Always", "Usually", "Sometimes", "Rarely", "Never"]
+        },
+        {
+          question: "Does your child imitate sounds, words, or actions you make?",
+          options: ["Always", "Usually", "Sometimes", "Rarely", "Never"]
+        },
+        {
+          question: "Does your child show interest in playing with other children?",
+          options: ["Always", "Usually", "Sometimes", "Rarely", "Never"]
+        },
+        {
+          question: "Does your child adapt well to changes in routine?",
+          options: ["Always", "Usually", "Sometimes", "Rarely", "Never"]
+        },
+        {
+          question: "Does your child show typical response to sensory experiences (sounds, textures)?",
+          options: ["Always", "Usually", "Sometimes", "Rarely", "Never"]
+        }
+      ]);
+
+      let currentQuestion = 0;
+      let responses = (window.responses = new Array(questions.length).fill(null));
+
+      function renderQuestion() {
+        const question = questions[currentQuestion];
+        document.getElementById("questionNumber").textContent =
+          `Question ${currentQuestion + 1} of ${questions.length}`;
+        document.getElementById("questionText").textContent = question.question;
+
+        const optionsContainer = document.getElementById("optionsContainer");
+        optionsContainer.innerHTML = "";
+
+        question.options.forEach((option, index) => {
+          const btn = document.createElement("button");
+          btn.className =
+            "option-btn" + (responses[currentQuestion] === index ? " selected" : "");
+          btn.textContent = option;
+          btn.onclick = () => selectOption(index);
+          optionsContainer.appendChild(btn);
+        });
+
+        const progress = ((currentQuestion + 1) / questions.length) * 100;
+        document.getElementById("progressFill").style.width = progress + "%";
+
+        document.getElementById("prevBtn").disabled = currentQuestion === 0;
+        document.getElementById("nextBtn").disabled = responses[currentQuestion] === null;
+      }
+
+      function selectOption(index) {
+        responses[currentQuestion] = index;
+        renderQuestion();
+      }
+
+      function nextQuestion() {
+        if (responses[currentQuestion] !== null) {
+          if (currentQuestion < questions.length - 1) {
+            currentQuestion++;
+            renderQuestion();
+          } else {
+            showView("completion");
+            if (window.saveQuestionnaireResponses) {
+              window.saveQuestionnaireResponses();
+            }
+          }
+        }
+      }
+
+      function previousQuestion() {
+        if (currentQuestion > 0) {
+          currentQuestion--;
+          renderQuestion();
+        }
+      }
+
+      function getInitialView() {
+        const target = window.location.hash.replace("#", "");
+        return views.includes(target) ? target : "home";
+      }
+
+      window.addEventListener("hashchange", () => {
+        const target = getInitialView();
+        showView(target, false);
+      });
+
+      showView(getInitialView());
+    </script>
+
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+      import {
+        getAuth,
+        GoogleAuthProvider,
+        signInWithPopup,
+        signOut
+      } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+      import {
+        getFirestore,
+        doc,
+        setDoc,
+        getDoc,
+        addDoc,
+        collection,
+        serverTimestamp
+      } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+      const firebaseConfig = {
+        apiKey: "AIzaSyDBA-qdTlkE-GQ-BHhX_Xz-Sq8qN0lIel8",
+        authDomain: "aid-fyp.firebaseapp.com",
+        projectId: "aid-fyp",
+        storageBucket: "aid-fyp.firebasestorage.app",
+        messagingSenderId: "1046614787082",
+        appId: "1:1046614787082:web:c8393a100b0f1769630bf3"
+      };
+
+      const app = initializeApp(firebaseConfig);
+      const auth = getAuth(app);
+      const db = getFirestore(app);
+      const provider = new GoogleAuthProvider();
+      let popupInProgress = false;
+
+      async function signInWithGoogle(isSignup) {
+        if (popupInProgress) {
+          return;
+        }
+        popupInProgress = true;
+        if (googleLoginBtn) googleLoginBtn.disabled = true;
+        if (googleSignupBtn) googleSignupBtn.disabled = true;
+
+        const actionLabel = isSignup ? "sign-up" : "sign-in";
+        try {
+          const result = await signInWithPopup(auth, provider);
+          const user = result.user;
+
+          if (!user) {
+            alert("Google " + actionLabel + " failed. Please try again.");
+            return;
+          }
+
+          const userRef = doc(db, "users", user.uid);
+          const userSnap = await getDoc(userRef);
+          const exists = userSnap.exists();
+
+          if (isSignup) {
+            if (exists) {
+              alert("Account already exists. Please log in.");
+              await signOut(auth);
+              return;
+            }
+
+            await setDoc(userRef, {
+              uid: user.uid,
+              displayName: user.displayName || "",
+              email: user.email || "",
+              photoURL: user.photoURL || "",
+              createdAt: new Date().toISOString()
+            });
+          } else {
+            if (!exists) {
+              alert("Account doesn't exist. Please sign up first.");
+              await signOut(auth);
+              return;
+            }
+
+            await setDoc(
+              userRef,
+              {
+                uid: user.uid,
+                displayName: user.displayName || "",
+                email: user.email || "",
+                photoURL: user.photoURL || "",
+                lastLoginAt: new Date().toISOString()
+              },
+              { merge: true }
+            );
+          }
+
+          if (window.showView) {
+            window.showView("questionnaire");
+          }
+        } catch (error) {
+          console.error("Google " + actionLabel + " failed:", error);
+          if (error && error.code === "auth/cancelled-popup-request") {
+            alert("Popup was closed or another sign-in started. Please try again.");
+          } else {
+            alert("Google " + actionLabel + " failed. Please try again.");
+          }
+        } finally {
+          popupInProgress = false;
+          if (googleLoginBtn) googleLoginBtn.disabled = false;
+          if (googleSignupBtn) googleSignupBtn.disabled = false;
+        }
+      }
+
+      const googleLoginBtn = document.getElementById("googleLoginBtn");
+      if (googleLoginBtn) {
+        googleLoginBtn.addEventListener("click", () => signInWithGoogle(false));
+      }
+
+      const googleSignupBtn = document.getElementById("googleSignupBtn");
+      if (googleSignupBtn) {
+        googleSignupBtn.addEventListener("click", () => signInWithGoogle(true));
+      }
+
+      window.saveQuestionnaireResponses = async () => {
+        try {
+          const user = auth.currentUser;
+          if (!user) {
+            console.warn("No authenticated user; skipping questionnaire save.");
+            return;
+          }
+
+          const answers = (window.questions || []).map((q, i) => {
+            const idx = (window.responses || [])[i];
+            return {
+              question: q.question,
+              selectedIndex: idx,
+              selectedText:
+                typeof idx === "number" && q.options ? q.options[idx] : null
+            };
+          });
+
+          const payload = {
+            uid: user.uid,
+            email: user.email || "",
+            displayName: user.displayName || "",
+            responses: window.responses || [],
+            answers: answers,
+            questions: (window.questions || []).map((q) => q.question),
+            submittedAt: serverTimestamp()
+          };
+
+          await addDoc(collection(db, "questionnaireResponses"), payload);
+        } catch (error) {
+          console.error("Failed to save questionnaire responses:", error);
+        }
+      };
+
+      window.firebaseApp = app;
+    </script>
+  </body>
+</html>
